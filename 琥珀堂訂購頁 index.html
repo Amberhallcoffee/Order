@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>琥珀堂咖啡烘焙｜本週豆單訂購</title>
+<meta name="description" content="琥珀堂咖啡烘焙自家烘焙熟豆與掛耳包，超商取貨付款，滿 NT$599 免運。">
+<style>
+:root{--cream:#faf3e7;--paper:#fffaf0;--ink:#3b2a1e;--muted:#8a7460;--caramel:#b07a45;--dark:#2e2016;--green:#5c7350;--red:#b5502f;--line:#e7d8c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;padding-bottom:96px}
+header{background:linear-gradient(160deg,#3a281a,#241709);color:#f5e9d5;text-align:center;padding:44px 20px 34px}
+header .cup{font-size:40px}
+header h1{font-size:30px;letter-spacing:4px;margin:6px 0 4px}
+header p{color:#d8c3a5;font-size:14px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.badges span{border:1px solid #6b5238;border-radius:999px;padding:4px 14px;font-size:13px;color:#ecdcc0}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px}
+.notice{background:#fdf0d8;border:1px dashed var(--caramel);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:18px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:22px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.rule b{font-size:20px;color:var(--red)}
+.rule p{font-size:13px;color:var(--muted)}
+h2{font-size:20px;margin:26px 0 12px;letter-spacing:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--caramel);background:transparent;color:var(--caramel);border-radius:999px;padding:6px 18px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--caramel);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:17px}
+.tag{display:inline-block;background:#efe3cf;color:var(--caramel);font-size:12px;border-radius:6px;padding:1px 8px;margin-right:6px}
+.notes{font-size:13px;color:var(--muted);flex:1}
+.buy{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:10px}
+.buy .price b{font-size:18px;color:var(--red)}
+.buy .price small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--caramel);background:#fff;color:var(--caramel);font-size:16px;cursor:pointer;line-height:1}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--dark);color:#f5e9d5;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:10}
+.bar b{font-size:20px}
+.bar small{display:block;color:#cbb391;font-size:12px}
+.bar button{background:var(--caramel);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:16px;cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+dialog{border:none;border-radius:18px;padding:0;width:min(560px,92vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(30,20,10,.55)}
+.dlg{padding:24px}
+.dlg h3{margin-bottom:12px}
+.dlg table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.dlg td{padding:6px 0;border-bottom:1px dashed var(--line)}
+.dlg td:last-child{text-align:right}
+.dlg .total{font-size:18px;font-weight:700;color:var(--red)}
+.dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.dlg input,.dlg textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;background:#fff}
+.dlg .actions{display:flex;gap:10px;margin-top:20px}
+.dlg .actions button{flex:1;border-radius:999px;padding:12px;font-size:15px;cursor:pointer}
+.btn-main{background:var(--caramel);color:#fff;border:none}
+.btn-ghost{background:transparent;border:1px solid var(--caramel);color:var(--caramel)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px 10px}
+footer a{color:var(--caramel)}
+</style>
+</head>
+<body>
+<header>
+  <div class="cup">☕</div>
+  <h1>琥珀堂咖啡烘焙</h1>
+  <p>自家烘焙熟豆・掛耳包｜下單後新鮮烘焙</p>
+  <div class="badges">
+    <span>🏆 世界盃烘豆賽台灣選拔賽評審</span>
+    <span>🎓 WRL 台灣賽第五名選手教練</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">🛠️ 這是訂購頁原型，訂單送出功能尚未串接；目前請先用 LINE 或蝦皮下單。</div>
+
+  <div class="rules">
+    <div class="rule"><b>超商取貨付款</b><p>運費 NT$38</p></div>
+    <div class="rule"><b>滿 NT$599 免運</b><p>結帳總額達門檻自動免運</p></div>
+    <div class="rule"><b>新鮮烘焙</b><p>接單後烘焙，風味最佳</p></div>
+  </div>
+
+  <h2>本週豆單</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="beans"></div>
+
+  <h2>濾紙・濾杯</h2>
+  <div class="grid" id="goods"></div>
+</div>
+
+<footer>
+  琥珀堂咖啡烘焙 Amber Hall Coffee<br>
+  <a href="https://lin.ee/V7guFVm">LINE 訂購</a>・
+  <a href="https://s.shopee.tw/5AuDuFxA6L">蝦皮賣場</a>・
+  <a href="https://amberhallcoffee.shopstore.tw/">官方網站</a>
+</footer>
+
+<div class="bar">
+  <div><small id="barInfo">尚未選購</small><b id="barTotal">NT$0</b></div>
+  <button id="checkoutBtn" disabled>填寫訂購資料</button>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <h3>訂單確認</h3>
+    <table id="orderTable"></table>
+    <label>收件者姓名（超商領貨須核對證件）*</label>
+    <input id="fName" autocomplete="name">
+    <label>手機號碼（接收超商簡訊）*</label>
+    <input id="fPhone" inputmode="tel" autocomplete="tel">
+    <label>取貨超商門市 *</label>
+    <input id="fStore" placeholder="例：7-11 琥珀門市">
+    <label>訂單備註</label>
+    <textarea id="fNote" rows="2"></textarea>
+    <div class="actions">
+      <button class="btn-ghost" id="closeBtn">返回修改</button>
+      <button class="btn-main" id="submitBtn">產生訂單訊息</button>
+    </div>
+    <p id="submitHint" style="font-size:13px;color:var(--muted);margin-top:12px"></p>
+  </div>
+</dialog>
+
+<script>
+const BEANS=[
+{name:"百芒夏日",roast:"淺焙",process:"熱帶水果酵母水洗",notes:"百香果果醬、玫瑰、百香優格、水蜜桃、荔枝",price:550,drip:37},
+{name:"蜜桃仙蹤",roast:"淺焙",process:"水蜜桃共發酵蜜處理",notes:"水蜜桃、玉荷包、佛手柑、白花香、荔枝、檸檬皮",price:620,drip:null},
+{name:"多菓村",roast:"淺焙",process:"日曬",notes:"水蜜桃、草莓、佛手柑、雞蛋花、伯爵茶餘韻",price:410,drip:29},
+{name:"索羅門",roast:"淺焙",process:"日曬",notes:"芒果、水蜜桃、莓果、檸檬皮、佛手柑、花香",price:390,drip:29},
+{name:"寶貝藝伎",roast:"淺焙",process:"日曬",notes:"芒果、芒果乾、檸檬糖、熱帶水果、葡萄、白色花香、甜奶油",price:370,drip:27},
+{name:"巫里",roast:"淺焙",process:"水洗",notes:"檸檬卡士達、荔枝、水蜜桃軟糖、佛手柑、梔子花",price:470,drip:32},
+{name:"花神",roast:"淺中焙",process:"水洗",notes:"花香、柑橘、紅酒、焦糖、溫和酸質、可可尾韻",price:330,drip:25},
+{name:"哥斯大黎加 香柏莊園",roast:"淺中焙",process:"紅蜜處理",notes:"紅糖、帶核水果、黃肉李、杏桃果醬、楓糖、蜜香紅茶",price:400,drip:29},
+{name:"DON HUGO 雨果先生",roast:"中焙",process:"水洗",notes:"奶油、核果、杏仁、蘋果、可可餘韻",price:300,drip:24},
+{name:"星辰",roast:"中焙",process:"水洗",notes:"柑橘、焦糖、橙皮，乾淨明亮，細緻度佳",price:310,drip:24},
+{name:"瑪雅",roast:"中焙",process:"水洗",notes:"柑橘、黑莓、榛果、杏仁、烤堅果、紅糖",price:310,drip:24},
+{name:"黑武士",roast:"中焙",process:"厭氧日曬",notes:"黑莓、櫻桃、黑醋栗、熱帶水果、巧克力、淡酒釀",price:460,drip:32},
+{name:"印尼 綠寶石曼特寧",roast:"中深焙",process:"濕刨",notes:"黑巧克力、焦糖、甘草、奶油",price:320,drip:25},
+{name:"巴西 喜拉朵",roast:"中深焙",process:"日曬",notes:"堅果、黑巧克力、杏仁、奶油、榛果",price:280,drip:23},
+{name:"經典曼巴",roast:"中深焙",process:"日曬、濕刨",notes:"甘草、奶油、焦糖、巧克力、堅果",price:300,drip:24},
+{name:"早安星君 義式深焙配方",roast:"中深焙",process:"日曬、濕刨、水洗",notes:"堅果、核桃、榛果、黑巧克力、杏仁、藥草、奶油",price:300,drip:24}
+];
+const GOODS=[
+{name:"川本濾紙 01款",unit:"包",price:65},
+{name:"川本濾紙 02款",unit:"包",price:70},
+{name:"三洋 Abaca 錐形濾紙 01款",unit:"包",price:120},
+{name:"三洋 Abaca 錐形濾紙 02款",unit:"包",price:130},
+{name:"三洋 Abaca 梯形濾紙 01款",unit:"包",price:120},
+{name:"三洋 Abaca 梯形濾紙 02款",unit:"包",price:130},
+{name:"Hario V60 透明樹脂濾杯 01款",unit:"個",price:120},
+{name:"Hario V60 透明樹脂濾杯 02款",unit:"個",price:150},
+{name:"三洋 Deep27 透明黑濾杯",unit:"個",price:570},
+{name:"三洋 Deep27 專用濾紙",unit:"包",price:170},
+{name:"Deep27 透明黑濾杯加濾紙1包",unit:"組",price:700},
+{name:"Deep27 專用濾紙2包",unit:"組",price:320}
+];
+const FREE_SHIP=599, SHIP_FEE=38;
+const cart=new Map();
+let roastFilter="全部";
+
+function qtyControl(key){
+  const q=cart.get(key)?.qty||0;
+  return `<div class="qty"><button onclick="changeQty('${key}',-1)">−</button><span>${q}</span><button onclick="changeQty('${key}',1)">＋</button></div>`;
+}
+function renderTabs(){
+  const roasts=["全部",...new Set(BEANS.map(b=>b.roast))];
+  document.getElementById("tabs").innerHTML=roasts.map(r=>
+    `<button class="${r===roastFilter?'on':''}" onclick="roastFilter='${r}';render()">${r}</button>`).join("");
+}
+function renderBeans(){
+  document.getElementById("beans").innerHTML=BEANS
+    .filter(b=>roastFilter==="全部"||b.roast===roastFilter)
+    .map(b=>`<div class="card">
+      <h3>${b.name}</h3>
+      <div><span class="tag">${b.roast}</span><span class="tag">${b.process}</span></div>
+      <p class="notes">${b.notes}</p>
+      <div class="buy"><div class="price"><b>NT$${b.price}</b> <small>／半磅熟豆</small></div>${qtyControl("bean:"+b.name)}</div>
+      ${b.drip?`<div class="buy"><div class="price"><b>NT$${b.drip}</b> <small>／掛耳包</small></div>${qtyControl("drip:"+b.name)}</div>`:""}
+    </div>`).join("");
+}
+function renderGoods(){
+  document.getElementById("goods").innerHTML=GOODS.map(g=>`<div class="card">
+      <h3>${g.name}</h3>
+      <div class="buy"><div class="price"><b>NT$${g.price}</b> <small>／${g.unit}</small></div>${qtyControl("goods:"+g.name)}</div>
+    </div>`).join("");
+}
+function itemInfo(key){
+  const [type,name]=[key.slice(0,key.indexOf(":")),key.slice(key.indexOf(":")+1)];
+  if(type==="bean"){const b=BEANS.find(x=>x.name===name);return{label:name+" 熟豆半磅",price:b.price};}
+  if(type==="drip"){const b=BEANS.find(x=>x.name===name);return{label:name+" 掛耳包",price:b.drip};}
+  const g=GOODS.find(x=>x.name===name);return{label:name,price:g.price};
+}
+function totals(){
+  let subtotal=0,count=0;
+  for(const [key,v] of cart){subtotal+=itemInfo(key).price*v.qty;count+=v.qty;}
+  const shipping=subtotal===0?0:(subtotal>=FREE_SHIP?0:SHIP_FEE);
+  return{subtotal,shipping,total:subtotal+shipping,count};
+}
+function renderBar(){
+  const t=totals();
+  document.getElementById("barTotal").textContent="NT$"+t.total.toLocaleString();
+  document.getElementById("barInfo").textContent=t.count===0?"尚未選購":
+    `${t.count} 件・小計 NT$${t.subtotal.toLocaleString()}・${t.shipping===0?"免運":"運費 NT$"+t.shipping+(t.subtotal<FREE_SHIP?`（再買 NT$${FREE_SHIP-t.subtotal} 免運）`:"")}`;
+  document.getElementById("checkoutBtn").disabled=t.count===0;
+}
+function render(){renderTabs();renderBeans();renderGoods();renderBar();}
+function changeQty(key,delta){
+  const cur=cart.get(key)?.qty||0;
+  const next=Math.max(0,cur+delta);
+  if(next===0)cart.delete(key);else cart.set(key,{qty:next});
+  render();
+}
+const dlg=document.getElementById("dlg");
+document.getElementById("checkoutBtn").onclick=()=>{
+  const t=totals();
+  let rows=[...cart.entries()].map(([key,v])=>{
+    const i=itemInfo(key);
+    return `<tr><td>${i.label} × ${v.qty}</td><td>NT$${(i.price*v.qty).toLocaleString()}</td></tr>`;
+  }).join("");
+  rows+=`<tr><td>運費（超商取貨付款）</td><td>${t.shipping===0?"免運":"NT$"+t.shipping}</td></tr>`;
+  rows+=`<tr class="total"><td>應付總額</td><td>NT$${t.total.toLocaleString()}</td></tr>`;
+  document.getElementById("orderTable").innerHTML=rows;
+  dlg.showModal();
+};
+document.getElementById("closeBtn").onclick=()=>dlg.close();
+document.getElementById("submitBtn").onclick=async()=>{
+  const name=document.getElementById("fName").value.trim();
+  const phone=document.getElementById("fPhone").value.trim();
+  const store=document.getElementById("fStore").value.trim();
+  const note=document.getElementById("fNote").value.trim();
+  const hint=document.getElementById("submitHint");
+  if(!name||!phone||!store){hint.textContent="請填寫姓名、手機與取貨門市。";return;}
+  const t=totals();
+  const lines=[...cart.entries()].map(([key,v])=>{
+    const i=itemInfo(key);return `${i.label} × ${v.qty} = NT$${i.price*v.qty}`;
+  });
+  const msg=`琥珀堂訂購\n${lines.join("\n")}\n運費：${t.shipping===0?"免運":"NT$"+t.shipping}\n總額：NT$${t.total}\n姓名：${name}\n手機：${phone}\n取貨門市：${store}${note?"\n備註："+note:""}`;
+  try{await navigator.clipboard.writeText(msg);
+    hint.innerHTML='訂單訊息已複製，請貼到 <a href="https://lin.ee/V7guFVm" target="_blank">LINE</a> 傳給我們確認。';
+  }catch(e){hint.textContent=msg;}
+};
+render();
+</script>
+</body>
+</html>
