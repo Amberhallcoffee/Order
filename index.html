@@ -71,7 +71,7 @@ footer a{color:var(--caramel)}
 </header>
 
 <div class="wrap">
-  <div class="notice">🛠️ 這是訂購頁原型，訂單送出功能尚未串接；目前請先用 LINE 或蝦皮下單。</div>
+  <div class="notice">📦 下單後新鮮烘焙，超商取貨付款；我們收到訂單後會再確認出貨。</div>
 
   <div class="rules">
     <div class="rule"><b>超商取貨付款</b><p>運費 NT$38</p></div>
@@ -107,6 +107,9 @@ footer a{color:var(--caramel)}
     <input id="fName" autocomplete="name">
     <label>手機號碼（接收超商簡訊）*</label>
     <input id="fPhone" inputmode="tel" autocomplete="tel">
+    <label>Email（接收訂單確認信，選填）</label>
+    <input id="fEmail" inputmode="email" autocomplete="email">
+    <input id="fWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <label>取貨超商門市 *</label>
     <input id="fStore" placeholder="例：7-11 琥珀門市">
     <label>訂單備註</label>
@@ -153,6 +156,8 @@ const GOODS=[
 {name:"Deep27 專用濾紙2包",unit:"組",price:320}
 ];
 const FREE_SHIP=599, SHIP_FEE=38;
+// 訂單後端（Google Apps Script 網頁應用程式網址），部署後填入
+const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbzYOI5XVeEhCK14ZvLwH1EdQmuyz3LHCt8sQSHTNQ-78F4RsRqZ6QbJIrTsJT9xHcSF/exec";
 const cart=new Map();
 let roastFilter="全部";
 
@@ -221,18 +226,43 @@ document.getElementById("checkoutBtn").onclick=()=>{
   dlg.showModal();
 };
 document.getElementById("closeBtn").onclick=()=>dlg.close();
+let submitting=false;
 document.getElementById("submitBtn").onclick=async()=>{
+  if(submitting)return;
   const name=document.getElementById("fName").value.trim();
   const phone=document.getElementById("fPhone").value.trim();
+  const email=document.getElementById("fEmail").value.trim();
   const store=document.getElementById("fStore").value.trim();
   const note=document.getElementById("fNote").value.trim();
   const hint=document.getElementById("submitHint");
   if(!name||!phone||!store){hint.textContent="請填寫姓名、手機與取貨門市。";return;}
+  if(!/^09\d{8}$/.test(phone.replace(/[\s-]/g,""))){hint.textContent="手機號碼格式不正確，請填 09 開頭共 10 碼。";return;}
   const t=totals();
   const lines=[...cart.entries()].map(([key,v])=>{
     const i=itemInfo(key);return `${i.label} × ${v.qty} = NT$${i.price*v.qty}`;
   });
   const msg=`琥珀堂訂購\n${lines.join("\n")}\n運費：${t.shipping===0?"免運":"NT$"+t.shipping}\n總額：NT$${t.total}\n姓名：${name}\n手機：${phone}\n取貨門市：${store}${note?"\n備註："+note:""}`;
+  if(ORDER_ENDPOINT){
+    submitting=true;
+    hint.textContent="訂單送出中…";
+    try{
+      await fetch(ORDER_ENDPOINT,{
+        method:"POST",mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({
+          clientId:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),
+          name,phone,email,store,note,
+          website:document.getElementById("fWebsite").value,
+          items:[...cart.entries()].map(([key,v])=>({key,qty:v.qty}))
+        })
+      });
+      hint.innerHTML="訂單已送出，感謝訂購！我們確認後會再通知出貨，取貨時付款即可。";
+      cart.clear();render();
+    }catch(e){
+      hint.innerHTML='送出失敗，請改用 <a href="https://lin.ee/V7guFVm" target="_blank">LINE</a> 傳訂單給我們。';
+    }finally{submitting=false;}
+    return;
+  }
   try{await navigator.clipboard.writeText(msg);
     hint.innerHTML='訂單訊息已複製，請貼到 <a href="https://lin.ee/V7guFVm" target="_blank">LINE</a> 傳給我們確認。';
   }catch(e){hint.textContent=msg;}
